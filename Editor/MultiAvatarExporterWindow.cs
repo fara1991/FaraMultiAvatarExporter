@@ -20,6 +20,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
             Japanese,
             English
         }
+        private static bool IsJapanese => LocalizationManager.IsJapanese;
 
         [MenuItem("FaraScripts/MultiAvatarExporter")]
         public static void ShowWindow()
@@ -47,12 +48,12 @@ namespace Fara.FaraMultiAvatarExporter.Editor
             var lilDir = _processor.ExportDirectoryLilToon;
             DrawPathField(L10N.Exporter.LiltoonExportPath, ref lilDir);
             _processor.ExportDirectoryLilToon = lilDir;
-            
+
             // MToon出力先
             var mToonDir = _processor.ExportDirectoryMToon;
             DrawPathField(L10N.Exporter.MToonExportPath, ref mToonDir);
             _processor.ExportDirectoryMToon = mToonDir;
-            
+
             EditorGUILayout.Space(20);
             using (new EditorGUI.DisabledScope(_avatarPrefabs.Count(a => a is not null) == 0))
             {
@@ -103,16 +104,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
 
             if (GUILayout.Button("-", GUILayout.Width(25)))
             {
-                if (_lastFocusedIndex >= 0 && _lastFocusedIndex < _avatarPrefabs.Count)
-                {
-                    _avatarPrefabs.RemoveAt(_lastFocusedIndex);
-                    _lastFocusedIndex = -1;
-                }
-                else if (_avatarPrefabs.Count > 0)
-                {
-                    _avatarPrefabs.RemoveAt(_avatarPrefabs.Count - 1);
-                }
-
+                RemoveLastOrSelected();
                 GUI.FocusControl(null);
             }
 
@@ -126,28 +118,78 @@ namespace Fara.FaraMultiAvatarExporter.Editor
                     _lastFocusedIndex = i;
                 }
 
-                _avatarPrefabs[i] = (GameObject)EditorGUI.ObjectField(rect, L10N.Exporter.AvatarLabel(i + 1), _avatarPrefabs[i], typeof(GameObject), true);
+                _avatarPrefabs[i] = (GameObject) EditorGUI.ObjectField(rect, L10N.Exporter.AvatarLabel(i + 1),
+                    _avatarPrefabs[i], typeof(GameObject), true);
             }
 
+            // 追加用の空のElement（複数ドロップ対応）
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.PrefixLabel(L10N.Exporter.AvatarLabel(_avatarPrefabs.Count + 1));
 
-            EditorGUI.BeginChangeCheck();
-            var picked = (GameObject)EditorGUILayout.ObjectField(GUIContent.none, null, typeof(GameObject), true);
-            if (EditorGUI.EndChangeCheck() && picked is not null)
-            {
-                if (!_avatarPrefabs.Contains(picked))
-                {
-                    _avatarPrefabs.Add(picked);
-                }
+            var lastFieldRect = EditorGUILayout.GetControlRect(GUILayout.ExpandWidth(true));
+            var handled = HandleMultipleObjectDrop(lastFieldRect);
 
-                GUI.FocusControl(null);
+            if (!handled)
+            {
+                var picked = (GameObject) EditorGUI.ObjectField(lastFieldRect, null, typeof(GameObject), true);
+                if (picked is not null)
+                {
+                    AddUniqueGameObject(picked);
+                    GUI.FocusControl(null);
+                }
             }
 
             EditorGUILayout.EndHorizontal();
+        }
 
-            var dropRect = GUILayoutUtility.GetLastRect();
-            HandleDragAndDrop(dropRect);
+        private void RemoveLastOrSelected()
+        {
+            if (_lastFocusedIndex >= 0 && _lastFocusedIndex < _avatarPrefabs.Count)
+            {
+                _avatarPrefabs.RemoveAt(_lastFocusedIndex);
+                _lastFocusedIndex = -1;
+            }
+            else if (_avatarPrefabs.Count > 0)
+            {
+                _avatarPrefabs.RemoveAt(_avatarPrefabs.Count - 1);
+            }
+        }
+
+        private bool HandleMultipleObjectDrop(Rect dropRect)
+        {
+            var e = Event.current;
+            if (!dropRect.Contains(e.mousePosition)) return false;
+
+            if (e.type != EventType.DragUpdated && e.type != EventType.DragPerform) return false;
+
+            var draggedObjects = DragAndDrop.objectReferences
+                .OfType<GameObject>()
+                .ToList();
+
+            if (draggedObjects.Count <= 1) return false;
+
+            DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
+
+            if (e.type == EventType.DragPerform)
+            {
+                DragAndDrop.AcceptDrag();
+                foreach (var go in draggedObjects)
+                {
+                    AddUniqueGameObject(go);
+                }
+
+                e.Use();
+            }
+
+            return true;
+        }
+
+        private void AddUniqueGameObject(GameObject go)
+        {
+            if (!_avatarPrefabs.Contains(go))
+            {
+                _avatarPrefabs.Add(go);
+            }
         }
 
         private static void DrawPathField(string label, ref string pathValue)
@@ -156,7 +198,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
             {
                 pathValue = EditorGUILayout.TextField(label, pathValue);
                 if (!GUILayout.Button("...", GUILayout.Width(30))) return;
-            
+
                 var path = EditorUtility.OpenFolderPanel("Select Export Folder", pathValue, "");
                 if (!string.IsNullOrEmpty(path))
                 {
@@ -164,37 +206,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
                 }
             }
         }
-
-        private static bool IsJapanese => LocalizationManager.IsJapanese;
-
-        private void HandleDragAndDrop(Rect dropRect)
-        {
-            var e = Event.current;
-            if (!dropRect.Contains(e.mousePosition)) return;
-
-            switch (e.type)
-            {
-                case EventType.DragUpdated:
-                    DragAndDrop.visualMode = DragAndDropVisualMode.Copy;
-                    e.Use();
-                    break;
-                case EventType.DragPerform:
-                {
-                    DragAndDrop.AcceptDrag();
-                    foreach (var obj in DragAndDrop.objectReferences)
-                    {
-                        if (obj is GameObject go && !_avatarPrefabs.Contains(go))
-                        {
-                            _avatarPrefabs.Add(go);
-                        }
-                    }
-
-                    e.Use();
-                    break;
-                }
-            }
-        }
-
+        
         private void ExecuteProcess()
         {
             try

@@ -17,6 +17,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
         private readonly int _useMain2ndTex;
         private readonly int _useMain3rdTex;
         private readonly int _useEmission2nd;
+        private readonly int _rimColor;
 
         public MaterialModifier()
         {
@@ -33,6 +34,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
             _useMain2ndTex = Shader.PropertyToID("_UseMain2ndTex");
             _useMain3rdTex = Shader.PropertyToID("_UseMain3rdTex");
             _useEmission2nd = Shader.PropertyToID("_UseEmission2nd");
+            _rimColor = Shader.PropertyToID("_RimColor");
         }
         
         public void ApplyLilToonSettings(GameObject root)
@@ -96,8 +98,16 @@ namespace Fara.FaraMultiAvatarExporter.Editor
                             newMat.EnableKeyword("_ALPHABLEND_ON");
                             newMat.renderQueue = 3000;
                         }
-                        if (newMat.HasProperty(_colorShader)) newMat.SetColor(_colorShader, Color.white);
+
+                        if (newMat.HasProperty(_colorShader))
+                        {
+                            newMat.SetColor(_colorShader,
+                                matName.Contains("wing wire mat")
+                                    ? new Color(192 / 255f, 160 / 255f, 1, 1)
+                                    : new Color(192 / 255f, 128 / 255f, 1, 192/255f));
+                        }
                         if (newMat.HasProperty(_shadeTexture)) newMat.SetTexture(_shadeTexture, newMat.GetTexture(_mainTexShader));
+                        if (matName.Contains("wing wire mat")) newMat.SetColor(_rimColor, new Color(128/255f, 128/255f, 128/255f));
                     }
 
                     if (newMat.HasProperty(_cullModeShader)) newMat.SetInt(_cullModeShader, 0);
