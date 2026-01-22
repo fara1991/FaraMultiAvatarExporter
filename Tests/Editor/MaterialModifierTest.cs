@@ -1,8 +1,8 @@
-﻿using Fara.FaraMultiAvatarExporter.Editor;
+using Fara.FaraAvatarMultiExporter.Editor;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace Fara.FaraMultiAvatarExporter.Tests.Editor
+namespace Fara.FaraAvatarMultiExporter.Tests.Editor
 {
     public class MaterialModifierTest
     {

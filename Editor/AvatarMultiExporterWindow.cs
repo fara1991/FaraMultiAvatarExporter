@@ -1,16 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Fara.FaraMultiAvatarExporter.Editor
+namespace Fara.FaraAvatarMultiExporter.Editor
 {
     [ExcludeFromCodeCoverage]
-    public sealed class MultiAvatarExporterWindow : EditorWindow
+    public sealed class AvatarMultiExporterWindow : EditorWindow
     {
-        private readonly MultiAvatarExportProcessor _processor = new();
+        private readonly AvatarMultiExportProcessor _processor = new();
         private readonly List<GameObject> _avatarPrefabs = new();
         private Vector2 _scroll;
         private int _lastFocusedIndex = -1;
@@ -22,10 +22,10 @@ namespace Fara.FaraMultiAvatarExporter.Editor
         }
         private static bool IsJapanese => LocalizationManager.IsJapanese;
 
-        [MenuItem("FaraScripts/MultiAvatarExporter")]
+        [MenuItem("FaraScripts/AvatarMultiExporter")]
         public static void ShowWindow()
         {
-            var window = GetWindow<MultiAvatarExporterWindow>(L10N.Exporter.WindowTitle);
+            var window = GetWindow<AvatarMultiExporterWindow>(L10N.Exporter.WindowTitle);
             window.minSize = new Vector2(400, 500);
         }
 

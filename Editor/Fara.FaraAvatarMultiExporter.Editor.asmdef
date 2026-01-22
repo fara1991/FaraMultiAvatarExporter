@@ -1,5 +1,5 @@
 {
-    "name": "Fara.FaraMultiAvatarExporter.Editor",
+    "name": "Fara.FaraAvatarMultiExporter.Editor",
     "rootNamespace": "",
     "references": [
         "GUID:05dd262a0c0a2f841b8252c8c3815582",

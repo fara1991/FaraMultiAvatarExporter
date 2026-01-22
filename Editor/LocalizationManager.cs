@@ -1,13 +1,13 @@
-﻿using UnityEditor;
+using UnityEditor;
 
-namespace Fara.FaraMultiAvatarExporter.Editor
+namespace Fara.FaraAvatarMultiExporter.Editor
 {
     /// <summary>
     /// 多言語対応を管理するクラス
     /// </summary>
     public static class LocalizationManager
     {
-        private const string LanguagePrefKey = "Fara_MultiAvatarExporter_Language";
+        private const string LanguagePrefKey = "Fara_AvatarMultiExporter_Language";
         private static bool? _isJapanese;
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace Fara.FaraMultiAvatarExporter.Editor
 
         public static class Exporter
         {
-            public static string WindowTitle => "MultiAvatarExporter";
+            public static string WindowTitle => "AvatarMultiExporter";
             public static string Language => LocalizationManager.Get("言語 / Language", "Language / 言語");
             public static string AvatarSettings => LocalizationManager.Get("アバター設定", "Avatar Settings");
             public static string ExportSettings => LocalizationManager.Get("書き出し設定", "Export Settings");

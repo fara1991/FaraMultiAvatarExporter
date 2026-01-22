@@ -1,10 +1,10 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
 using VRM;
 
-namespace Fara.FaraMultiAvatarExporter.Editor
+namespace Fara.FaraAvatarMultiExporter.Editor
 {
     [ExcludeFromCodeCoverage]
     public static class VrmExportService

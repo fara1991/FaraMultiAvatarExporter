@@ -1,15 +1,15 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using VRM;
 
-namespace Fara.FaraMultiAvatarExporter.Editor
+namespace Fara.FaraAvatarMultiExporter.Editor
 {
     /// <summary>
     /// エクスポートの具体的なロジックを担うクラス。
     /// EditorWindowから独立しているため、テストコードから呼び出し可能です。
     /// </summary>
-    public class MultiAvatarExportProcessor
+    public class AvatarMultiExportProcessor
     {
         private readonly MaterialModifier _modifier = new();
         public string ExportDirectoryLilToon { get; set; } = "Assets/Fara/Export/lilToon";
