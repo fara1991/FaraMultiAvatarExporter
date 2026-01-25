@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Fara.FaraAvatarMultiExporter.Editor
+namespace Fara.FaraMultiAvatarExporter.Editor
 {
     public class MaterialModifier
     {

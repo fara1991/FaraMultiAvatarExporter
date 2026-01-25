@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Fara.FaraAvatarMultiExporter.Editor
+namespace Fara.FaraMultiAvatarExporter.Editor
 {
     [ExcludeFromCodeCoverage]
     public sealed class AvatarMultiExporterWindow : EditorWindow
@@ -22,7 +22,7 @@ namespace Fara.FaraAvatarMultiExporter.Editor
         }
         private static bool IsJapanese => LocalizationManager.IsJapanese;
 
-        [MenuItem("FaraScripts/AvatarMultiExporter")]
+        [MenuItem("FaraScripts/MultiAvatarExporter")]
         public static void ShowWindow()
         {
             var window = GetWindow<AvatarMultiExporterWindow>(L10N.Exporter.WindowTitle);

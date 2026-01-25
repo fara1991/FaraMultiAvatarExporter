@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using VRM;
 
-namespace Fara.FaraAvatarMultiExporter.Editor
+namespace Fara.FaraMultiAvatarExporter.Editor
 {
     /// <summary>
     /// エクスポートの具体的なロジックを担うクラス。

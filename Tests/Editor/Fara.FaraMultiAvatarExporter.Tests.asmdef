@@ -1,8 +1,8 @@
 {
-    "name": "Fara.FaraAvatarMultiExporter.Tests",
+    "name": "Fara.FaraMultiAvatarExporter.Tests",
     "rootNamespace": "",
     "references": [
-        "Fara.FaraAvatarMultiExporter.Editor",
+        "Fara.FaraMultiAvatarExporter.Editor",
         "VRM",
         "UniVRM.Editor",
         "UniGLTF",

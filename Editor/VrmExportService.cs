@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using VRM;
 
-namespace Fara.FaraAvatarMultiExporter.Editor
+namespace Fara.FaraMultiAvatarExporter.Editor
 {
     [ExcludeFromCodeCoverage]
     public static class VrmExportService

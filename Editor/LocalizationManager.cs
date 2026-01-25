@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace Fara.FaraAvatarMultiExporter.Editor
+namespace Fara.FaraMultiAvatarExporter.Editor
 {
     /// <summary>
     /// 多言語対応を管理するクラス

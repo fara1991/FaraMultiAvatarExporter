@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using Fara.FaraAvatarMultiExporter.Editor;
+using Fara.FaraMultiAvatarExporter.Editor;
 using NUnit.Framework;
 
-namespace Fara.FaraAvatarMultiExporter.Tests.Editor
+namespace Fara.FaraMultiAvatarExporter.Tests.Editor
 {
     [TestFixture]
     public class LocalizationManagerTests

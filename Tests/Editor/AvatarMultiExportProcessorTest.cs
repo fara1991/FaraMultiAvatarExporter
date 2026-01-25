@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Fara.FaraAvatarMultiExporter.Editor;
+using Fara.FaraMultiAvatarExporter.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using VRM;
 
-namespace Fara.FaraAvatarMultiExporter.Tests.Editor
+namespace Fara.FaraMultiAvatarExporter.Tests.Editor
 {
     public class AvatarMultiExportProcessorTest
     {
         private AvatarMultiExportProcessor _processor;
         private List<GameObject> _testAvatars;
         private const string BaseTempPath = "Assets/Temp/ProcessorTest";
-        private const string TestModelPath = "Assets/Fara/FaraAvatarMultiExporter/Sample/mio3_avatar_tools-main/assets/blend/mio3_humanoid_base_chest_b4.blend";
+        private const string TestModelPath = "Assets/Fara/FaraMultiAvatarExporter/Sample/mio3_avatar_tools-main/assets/blend/mio3_humanoid_base_chest_b4.blend";
 
         [SetUp]
         public void SetUp()
@@ -75,10 +75,10 @@ namespace Fara.FaraAvatarMultiExporter.Tests.Editor
         [Test]
         public void Execute_ShouldExportAllAvatarsToBothFolders()
         {
-            // Às
+            // ï¿½ï¿½ï¿½s
             _processor.Execute(_testAvatars);
 
-            // ŒŸØ: ŠeƒtƒHƒ‹ƒ_‚ÉƒAƒoƒ^[–¼.vrm‚ª‘¶İ‚·‚é‚©
+            // ï¿½ï¿½ï¿½ï¿½: ï¿½eï¿½tï¿½Hï¿½ï¿½ï¿½_ï¿½ÉƒAï¿½oï¿½^ï¿½[ï¿½ï¿½.vrmï¿½ï¿½ï¿½ï¿½ï¿½İ‚ï¿½ï¿½é‚©
             foreach (var a in _testAvatars)
             {
                 var lilPath = Path.Combine(_processor.ExportDirectoryLilToon, a.name + ".vrm");

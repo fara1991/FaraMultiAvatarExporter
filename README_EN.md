@@ -1,4 +1,4 @@
-﻿# FaraAvatarMultiExporter
+﻿# FaraMultiAvatarExporter
 
 An Editor extension tool for Unity to batch export multiple avatars in VRM format.
 It allows you to batch export to multiple destinations with optimized settings for avatars using lilToon or MToon.

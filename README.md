@@ -1,4 +1,4 @@
-# FaraAvatarMultiExporter
+# FaraMultiAvatarExporter
 
 Unity上で複数のアバターをVRM形式で一括エクスポートするためのエディタ拡張ツールです。
 特に lilToon や MToon を使用しているアバターの最適化設定を適用した状態で、複数の出力先へ一括書き出しを行うことができます。
